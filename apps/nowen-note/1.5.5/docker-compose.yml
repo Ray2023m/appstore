@@ -1,0 +1,33 @@
+services:
+  nowen-note:
+    image: cropflre/nowen-note:v1.5.5
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    ports:
+    - ${PANEL_APP_PORT_HTTP}:3001
+    volumes:
+    - ./data:/app/data
+    environment:
+      NODE_ENV: production
+      DB_PATH: /app/data/nowen-note.db
+      PORT: '3001'
+      TZ: ${TZ:-Asia/Shanghai}
+      PUBLIC_WEB_ORIGIN: ${PUBLIC_WEB_ORIGIN:-}
+      FILE_PUBLIC_ORIGIN: ${FILE_PUBLIC_ORIGIN:-}
+    labels:
+      createdBy: Apps
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - const p=process.env.PORT||'3001';fetch('http://127.0.0.1:'+p+'/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+    - 1panel-network
+networks:
+  1panel-network:
+    external: true

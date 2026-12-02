@@ -1,0 +1,71 @@
+additionalProperties:
+  formFields:
+  - envKey: PANEL_APP_PORT_HTTP
+    default: 3001
+    label:
+      en: Web UI Port
+      es-es: Puerto web
+      ja: Web UIポート
+      ms: Port UI Web
+      pt-br: Porta da interface web
+      ru: Порт веб-интерфейса
+      ko: 웹 UI 포트
+      zh-Hant: Web UI 連接埠
+      zh: Web UI 端口
+      tr: Web arayüzü bağlantı noktası
+    labelEn: Web UI Port
+    labelZh: Web UI 端口
+    required: true
+    type: number
+    rule: paramPort
+  - envKey: TZ
+    default: Asia/Shanghai
+    label:
+      en: Time Zone
+      es-es: Zona horaria
+      ja: タイムゾーン
+      ms: Zon waktu
+      pt-br: Fuso horário
+      ru: Часовой пояс
+      ko: 시간대
+      zh-Hant: 時區
+      zh: 时区
+      tr: Saat dilimi
+    labelEn: Time Zone
+    labelZh: 时区
+    required: true
+    type: text
+  - envKey: PUBLIC_WEB_ORIGIN
+    default: ''
+    label:
+      en: Public Web Origin
+      es-es: Origen web público
+      ja: 公開 Web オリジン
+      ms: Asal Web Awam
+      pt-br: Origem pública da Web
+      ru: Публичный веб-адрес
+      ko: 공개 웹 Origin
+      zh-Hant: 公開網站來源
+      zh: 公网访问地址
+      tr: Genel Web Origin
+    labelEn: Public Web Origin
+    labelZh: 公网访问地址
+    required: false
+    type: text
+  - envKey: FILE_PUBLIC_ORIGIN
+    default: ''
+    label:
+      en: File Public Origin
+      es-es: Origen público de archivos
+      ja: ファイル公開オリジン
+      ms: Asal Awam Fail
+      pt-br: Origem pública de arquivos
+      ru: Публичный адрес файлов
+      ko: 파일 공개 Origin
+      zh-Hant: 檔案公開來源
+      zh: 文件公网地址
+      tr: Dosya Genel Origin
+    labelEn: File Public Origin
+    labelZh: 文件公网地址
+    required: false
+    type: text

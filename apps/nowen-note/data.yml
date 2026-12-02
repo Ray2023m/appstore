@@ -1,0 +1,32 @@
+name: Nowen Note
+tags:
+- 实用工具
+title: Nowen Note
+description: 自托管知识库，将笔记、日记和任务集中管理。
+additionalProperties:
+  key: nowen-note
+  name: Nowen Note
+  tags:
+  - Tool
+  shortDescZh: 自托管笔记与知识库
+  shortDescEn: Self-hosted notes and knowledge base
+  description:
+    en: A self-hosted knowledge base for notes, journals and tasks.
+    es-es: Base de conocimiento autoalojada para notas, diarios y tareas.
+    ja: ノート、日記、タスクを管理するセルフホスト型ナレッジベース。
+    ms: Pangkalan pengetahuan kendiri untuk nota, jurnal dan tugasan.
+    pt-br: Base de conhecimento auto-hospedada para notas, diários e tarefas.
+    ru: Самостоятельно размещаемая база знаний для заметок, дневников и задач.
+    ko: 노트, 일기 및 작업을 위한 자체 호스팅 지식 베이스.
+    zh-Hant: 自託管筆記、日記與任務知識庫。
+    zh: 自托管笔记、日记与任务知识库。
+    tr: Notlar, günlükler ve görevler için kendi barındırdığınız bilgi tabanı.
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+  - amd64
+  - arm64
+  website: https://nowen.cn/
+  github: https://github.com/cropflre/nowen-note
+  document: https://github.com/cropflre/nowen-note/tree/v1.5.5/docs
