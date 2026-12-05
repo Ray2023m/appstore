@@ -1,0 +1,11 @@
+additionalProperties:
+  formFields:
+    - default: 3005
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      label:
+        zh: Web 访问端口
+        en: Web Port
+      required: true
+      rule: paramPort
+      type: number

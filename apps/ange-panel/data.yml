@@ -1,0 +1,38 @@
+name: ange-panel
+tags:
+  - Tool
+title: Ange Panel
+description:
+  en: Self-hosted Ange Panel service
+  es-es: Servicio Ange Panel autoalojado
+  ja: セルフホスト型 Ange Panel サービス
+  ms: Perkhidmatan Ange Panel hos kendiri
+  pt-br: Serviço Ange Panel auto-hospedado
+  ru: Самостоятельно размещаемый сервис Ange Panel
+  ko: 자체 호스팅 Ange Panel 서비스
+  zh-Hant: 自託管 Ange Panel 服務
+  zh: 自托管 Ange Panel 服务
+  tr: Kendi barındırılan Ange Panel hizmeti
+additionalProperties:
+  key: ange-panel
+  name: Ange Panel
+  tags:
+    - Tool
+  shortDescZh: Ange Panel 自托管面板服务
+  shortDescEn: Self-hosted Ange Panel service
+  description:
+    en: Self-hosted Ange Panel service deployed with Docker.
+    es-es: Servicio Ange Panel autoalojado mediante Docker.
+    ja: Docker でデプロイする Ange Panel サービス。
+    ms: Perkhidmatan Ange Panel yang digunakan melalui Docker.
+    pt-br: Serviço Ange Panel implantado com Docker.
+    ru: Сервис Ange Panel, развертываемый с помощью Docker.
+    ko: Docker로 배포하는 Ange Panel 서비스.
+    zh-Hant: 使用 Docker 部署的 Ange Panel 服務。
+    zh: 使用 Docker 部署的 Ange Panel 服务。
+    tr: Docker ile dağıtılan Ange Panel hizmeti.
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
