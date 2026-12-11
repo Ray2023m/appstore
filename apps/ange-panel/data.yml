@@ -18,21 +18,22 @@ additionalProperties:
   name: Ange Panel
   tags:
     - Tool
-  shortDescZh: Ange Panel 自托管面板服务
-  shortDescEn: Self-hosted Ange Panel service
+  shortDescZh: Ange Panel 自托管网站导航与网页收藏面板
+  shortDescEn: Self-hosted website navigation and bookmarks panel
   description:
-    en: Self-hosted Ange Panel service deployed with Docker.
-    es-es: Servicio Ange Panel autoalojado mediante Docker.
-    ja: Docker でデプロイする Ange Panel サービス。
-    ms: Perkhidmatan Ange Panel yang digunakan melalui Docker.
-    pt-br: Serviço Ange Panel implantado com Docker.
-    ru: Сервис Ange Panel, развертываемый с помощью Docker.
-    ko: Docker로 배포하는 Ange Panel 서비스.
-    zh-Hant: 使用 Docker 部署的 Ange Panel 服務。
-    zh: 使用 Docker 部署的 Ange Panel 服务。
-    tr: Docker ile dağıtılan Ange Panel hizmeti.
+    en: A lightweight self-hosted website navigation and bookmark panel, deployed with Docker.
+    es-es: Panel autoalojado y ligero de navegación web y marcadores, desplegado con Docker.
+    ja: Docker でデプロイする軽量なセルフホスト型ウェブナビゲーション・ブックマークパネル。
+    ms: Panel navigasi laman web dan penanda buku kendiri yang ringan, digunakan melalui Docker.
+    pt-br: Painel leve e auto-hospedado de navegação e favoritos, implantado com Docker.
+    ru: Лёгкая самостоятельно размещаемая панель навигации и закладок, развертываемая с помощью Docker.
+    ko: Docker로 배포하는 가벼운 자체 호스팅 웹 탐색 및 북마크 패널.
+    zh-Hant: 使用 Docker 部署的輕量級自託管網站導航與網頁收藏面板。
+    zh: 使用 Docker 部署的轻量级自托管网站导航与网页收藏面板。
+    tr: Docker ile dağıtılan hafif, kendi barındırılan web gezinme ve yer imi paneli.
   type: tool
   crossVersionUpdate: true
   limit: 0
   architectures:
     - amd64
+    - arm64
