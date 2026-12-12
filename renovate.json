@@ -17,6 +17,11 @@
         "apps/*/*/docker-compose.yml"
       ],
       "versioning": "semver"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/liandu2024/ange-panel"],
+      "versioning": "docker"
     }
   ]
 }
