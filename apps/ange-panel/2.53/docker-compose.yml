@@ -1,6 +1,6 @@
 services:
   ange-panel:
-    image: ghcr.io/liandu2024/ange-panel:v2.52
+    image: ghcr.io/liandu2024/ange-panel:v2.53 # AnGe-Panel v2.53
     container_name: ${CONTAINER_NAME}
     volumes:
       - ./data:/data
