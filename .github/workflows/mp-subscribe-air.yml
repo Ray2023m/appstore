@@ -1,0 +1,34 @@
+name: Build mp-subscribe-air image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/mp-subscribe-air/1.0.0/app/**"
+      - ".github/workflows/mp-subscribe-air.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: apps/mp-subscribe-air/1.0.0/app
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/ray2023m/mp-subscribe-air:1.0.0
+            ghcr.io/ray2023m/mp-subscribe-air:latest
