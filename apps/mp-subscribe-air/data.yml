@@ -1,0 +1,33 @@
+name: MoviePilot 订阅播出日期
+tags:
+    - 实用工具
+title: 聚合 MoviePilot 订阅与下一集播出日期，供 Homepage 订阅卡显示
+description: 聚合 MoviePilot 订阅与下一集播出日期，供 Homepage 订阅卡显示
+additionalProperties:
+    key: mp-subscribe-air
+    name: MoviePilot 订阅播出日期
+    tags:
+        - Tool
+    shortDescZh: 聚合 MoviePilot 订阅与下一集播出日期，供 Homepage 订阅卡显示
+    shortDescEn: Aggregates MoviePilot subscriptions with next-episode air dates for Homepage
+    type: tool
+    crossVersionUpdate: true
+    limit: 0
+    recommend: 0
+    website: https://github.com/Ray2023m/appstore
+    github: https://github.com/Ray2023m/appstore
+    document: https://github.com/Ray2023m/appstore
+    description:
+        en: Aggregates MoviePilot subscriptions with next-episode air dates for Homepage
+        zh: 聚合 MoviePilot 订阅与下一集播出日期，供 Homepage 订阅卡显示
+        zh-Hant: 聚合 MoviePilot 訂閱與下一集播出日期，供 Homepage 訂閱卡顯示
+        ja: MoviePilot の購読と次話の放送日を集約し、Homepage に表示します
+        ms: Mengagregat langganan MoviePilot dengan tarikh siaran episod seterusnya untuk Homepage
+        pt-br: Agrega assinaturas do MoviePilot com datas de exibição do próximo episódio para o Homepage
+        ru: Агрегирует подписки MoviePilot с датами выхода следующих эпизодов для Homepage
+        ko: MoviePilot 구독과 다음 에피소드 방영일을 집계해 Homepage에 표시합니다
+    architectures:
+      - amd64
+      - arm64
+      - arm/v7
+      - arm/v6
