@@ -1,7 +1,7 @@
 services:
   mp-subscribe-air:
     container_name: ${CONTAINER_NAME}
-    image: ghcr.io/ray2023m/mp-subscribe-air:1.0.0
+    image: ghcr.io/ray2023m/mp-subscribe-air:1.0.2
     restart: always
     networks:
       - 1panel-network
