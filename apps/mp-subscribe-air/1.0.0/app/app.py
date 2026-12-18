@@ -99,7 +99,8 @@ def target_episode(sub):
             for n in note):
         collected = {int(n) for n in note}
         upper = total if total > 0 else (max(collected) + 1)
-        for ep in range(start, upper + 1):
+        # note 只是最近收集窗口而非全集，从 completed+1 起找首个空槽
+        for ep in range(max(start, completed + 1), upper + 1):
             if ep not in collected:
                 return ep
         return None  # 范围内已齐
