@@ -32,7 +32,7 @@ additionalProperties:
         zh: MoviePilot 地址
         zh-Hant: MoviePilot 位址
       required: true
-      rule: paramCommon
+      rule: paramExtUrl
       type: text
     - default: ""
       edit: true
@@ -49,5 +49,4 @@ additionalProperties:
         zh: MoviePilot API Key
         zh-Hant: MoviePilot API Key
       required: true
-      rule: paramCommon
       type: password
