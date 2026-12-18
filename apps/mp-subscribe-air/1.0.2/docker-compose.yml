@@ -1,0 +1,20 @@
+services:
+  mp-subscribe-air:
+    container_name: ${CONTAINER_NAME}
+    image: ghcr.io/ray2023m/mp-subscribe-air:1.0.2
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:8765"
+    env_file:
+      - .env
+    environment:
+      - MP_URL=${MP_URL}
+      - MP_API_KEY=${MP_API_KEY}
+      - PORT=8765
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true
