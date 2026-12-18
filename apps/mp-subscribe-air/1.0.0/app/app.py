@@ -202,7 +202,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urllib.parse.urlparse(self.path).path
-        if path == "/health":
+        if path in ("/", "/health"):
             self._send_json(200, {"status": "ok"})
         elif path == "/subscribe-air":
             try:
