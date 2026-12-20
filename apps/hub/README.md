@@ -14,7 +14,7 @@
   - 令牌开通：PVE 数据中心 → 权限 → API 令牌 → 添加（取消勾选「权限分离」或给令牌 PVEAuditor 角色），填 `user@realm!tokenid=secret` 全串。
 - `GET /portainer/stats`：Portainer 容器统计。API Key 调 Docker API。返回 running/stopped/total/running_percent/images/volumes/networks。缓存 30 秒。
   - 令牌开通：Portainer 右上角用户名 → My Account → Access tokens → Add access token。
-- `GET /peanut/stats`：PeaNUT UPS 状态。调 `/api/v1/devices/{ups}`。返回 battery_charge/battery_runtime/battery_runtime_min/battery_voltage/ups_load/ups_status/online/input_voltage/model。缓存 30 秒。
+- `GET /peanut/stats`：PeaNUT UPS 状态。调 `/api/v1/devices/{ups}`，电压等变量缺失时补拉 `/vars` 全表合并；键名点/下划线、值带单位或 `{"value": ...}` 嵌套均容错。返回 battery_charge/battery_runtime/battery_runtime_min/battery_voltage/battery_voltage_nominal/ups_load/ups_status/online/input_voltage/input_voltage_nominal/input_frequency/output_voltage/output_frequency/ups_power/ups_temperature/model。缓存 30 秒。`GET /peanut/raw` 透传原始数据（脱敏）对照变量名。
 - `GET /health`：健康检查，返回 `ok`。
 
 ## 安装参数
