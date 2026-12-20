@@ -1,0 +1,22 @@
+services:
+  hub:
+    container_name: ${CONTAINER_NAME}
+    image: ghcr.io/ray2023m/hub:1.0.2
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:8766"
+    environment:
+      - PANEL_URL=${PANEL_URL}
+      - PANEL_API_KEY=${PANEL_API_KEY}
+      - UGREEN_URL=${UGREEN_URL}
+      - UGREEN_API_TOKEN=${UGREEN_API_TOKEN}
+      - IKUAI_URL=${IKUAI_URL}
+      - IKUAI_API_TOKEN=${IKUAI_API_TOKEN}
+      - PORT=8766
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true
