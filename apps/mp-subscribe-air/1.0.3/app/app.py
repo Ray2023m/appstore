@@ -7,7 +7,7 @@ Homepage 的 customapi widget 地址写死在 services.yaml，无法按订阅列
 这一个接口。MoviePilot API key 只存在于本服务的环境变量，不进浏览器。
 
 纯标准库，无第三方依赖。环境变量：
-  MP_URL      MoviePilot 地址，如 http://10.10.10.10:3000
+  MP_URL      MoviePilot 地址，如 http://192.168.1.1:3000
   MP_API_KEY  MoviePilot API key（请求头 X-API-KEY）
   PORT        监听端口，默认 8765
 """
@@ -22,7 +22,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-MP_URL = os.environ.get("MP_URL", "http://10.10.10.10:3000").rstrip("/")
+MP_URL = os.environ.get("MP_URL", "http://192.168.1.1:3000").rstrip("/")
 MP_API_KEY = os.environ.get("MP_API_KEY", "")
 PORT = int(os.environ.get("PORT", "8765"))
 CACHE_TTL = int(os.environ.get("CACHE_TTL", "600"))
