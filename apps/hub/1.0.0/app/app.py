@@ -11,13 +11,13 @@
   GET /health           健康检查
 
 纯标准库，无第三方依赖。环境变量：
-  MCP_URL     1Panel MCP 地址，默认 https://panel.zarus.pp.ua:8443/mcp
+  MCP_URL     1Panel MCP 地址，默认 http://127.0.0.1:8080/mcp
   MCP_TOKEN   1Panel MCP 凭据 Token（必填，部署时填）
   PORT        监听端口，默认 8766
   CACHE_TTL   结果缓存秒数，默认 300
-  UGREEN_URL  绿联 NAS 地址，默认 https://10.10.10.10:9443
+  UGREEN_URL  绿联 NAS 地址，默认 https://192.168.1.10:9443
   UGREEN_API_TOKEN  绿联官方访问令牌（桌面端绿联云→个人中心→本地账号→访问与授权→访问令牌创建，勾任务监控只读）
-  IKUAI_URL   iKuai 地址，默认 http://10.10.10.1
+  IKUAI_URL   iKuai 地址，默认 http://192.168.1.1
   IKUAI_API_TOKEN  iKuai 4.0 个人 API 令牌
 """
 import json
@@ -32,7 +32,7 @@ import urllib.request
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-MCP_URL = os.environ.get("MCP_URL", "https://panel.zarus.pp.ua:8443/mcp")
+MCP_URL = os.environ.get("MCP_URL", "http://127.0.0.1:8080/mcp")
 MCP_TOKEN = os.environ.get("MCP_TOKEN", "")
 PORT = int(os.environ.get("PORT", "8766"))
 CACHE_TTL = int(os.environ.get("CACHE_TTL", "300"))
@@ -118,7 +118,7 @@ def openresty_stats():
 
 
 # ---------- 模块：绿联 NAS（UGOS Pro） ----------
-UGREEN_URL = os.environ.get("UGREEN_URL", "https://10.10.10.10:9443").rstrip("/")
+UGREEN_URL = os.environ.get("UGREEN_URL", "https://192.168.1.10:9443").rstrip("/")
 UGREEN_API_TOKEN = os.environ.get("UGREEN_API_TOKEN", "")
 
 
@@ -196,7 +196,7 @@ def ugreen_stats():
 
 
 # ---------- 模块：iKuai ----------
-IKUAI_URL = os.environ.get("IKUAI_URL", "http://10.10.10.1").rstrip("/")
+IKUAI_URL = os.environ.get("IKUAI_URL", "http://192.168.1.1").rstrip("/")
 IKUAI_API_TOKEN = os.environ.get("IKUAI_API_TOKEN", "")
 
 

@@ -7,7 +7,7 @@ additionalProperties:
       required: true
       rule: paramPort
       type: number
-    - default: http://10.10.10.8:31339
+    - default: http://127.0.0.1:8080
       envKey: PANEL_URL
       labelEn: 1Panel URL
       labelZh: 1Panel 面板地址
@@ -21,7 +21,7 @@ additionalProperties:
       required: true
       rule: paramCommon
       type: password
-    - default: https://10.10.10.10:9443
+    - default: https://192.168.1.10:9443
       envKey: UGREEN_URL
       labelEn: UGREEN NAS URL
       labelZh: 绿联 NAS 地址
@@ -35,7 +35,7 @@ additionalProperties:
       required: false
       rule: paramCommon
       type: password
-    - default: http://10.10.10.1
+    - default: http://192.168.1.1
       envKey: IKUAI_URL
       labelEn: iKuai URL
       labelZh: iKuai 地址
