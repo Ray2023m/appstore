@@ -4,7 +4,7 @@
 
 ## 接口
 
-- `GET /openresty/stats`：OpenResty 网站统计，经 1Panel MCP `list_websites` 获取。返回 `{"total":26,"running":26,"ssl_days":89,"ssl_expire":"2027-03-20"}`，缓存 5 分钟。上游失败返回 502 与错误信息。
+- `GET /openresty/stats`：OpenResty 网站统计，经 1Panel 面板 API `POST /api/v2/websites/search` 获取（HMAC-SHA256 签名）。返回 `{"total":26,"running":26,"ssl_days":89,"ssl_expire":"2027-03-20"}`，缓存 5 分钟。上游失败返回 502 与错误信息。
 - `GET /ugreen/stats`：绿联 NAS 状态。官方访问令牌 OpenCLI 接口（`POST /ugreen/opencli/v1/ugreen.taskmgr.internal.grpc/taskserv.TaskManage/GetRunOverview`，Bearer 令牌 + protobuf，取 CPU/温度/内存，disk_status 留空）。返回 `{"cpu":12.3,"cpu_temp":45,"mem":56.7,"disk_status":""}`。
   - 令牌开通：桌面端「绿联云」客户端 → 个人中心 → 本地账号 → 访问与授权 → 访问令牌 → 创建（网页控制面板无此入口），只勾**任务监控**（及需要的存储）只读权限；令牌只显示一次，权限建后不可改，缺权限需重建。
 - `GET /ikuai/stats`：iKuai 状态。用官方个人 API 令牌（OpenAPI v4，Bearer）调 `/api/v4.0/monitoring/system`。
@@ -16,8 +16,8 @@
 | 参数 | 说明 | 默认 |
 | --- | --- | --- |
 | 端口 | 本服务对外端口 | 8766 |
-| 1Panel MCP 地址 | 面板 AI→MCP 管理的连接 URL | `https://panel.zarus.pp.ua:8443/mcp` |
-| 1Panel MCP Token | MCP 凭据 Token | 必填 |
+| 1Panel 面板地址 | 面板内网地址 | `http://10.10.10.8:31339` |
+| 1Panel API Key | 面板 API 接口密钥 | 必填 |
 | 绿联 NAS 地址 | NAS 管理地址 | 默认 `https://10.10.10.10:9443` |
 | 绿联访问令牌 | 官方 OpenCLI 访问令牌（开通见上） | 绿联卡必填 |
 | iKuai 地址 | 路由器管理地址 | 默认 `http://10.10.10.1` |
@@ -31,4 +31,6 @@ OpenResty/绿联/iKuai 三张卡 widget 分别指向 hub 的 `/openresty/stats`�
 
 ## 安全提示
 
-本服务自身无鉴权，只在局域网内使用，**不要把端口映射到公网**；MCP Token 只存在于本服务环境变量中，不会下发到浏览器。
+本服务自身无鉴权，只在局域网内使用，**不要把端口映射到公网**；API Key 只存在于本服务环境变量中，不会下发到浏览器。
+
+1Panel API Key 开通：面板左下角用户菜单 → 用户信息 →「API 接口」启用 →「详情」维护 API Key、IP 白名单和有效时间。IP 白名单填 hub 所在网段（如 `10.10.10.0/24`），或全放行 `0.0.0.0/0` + `::/0`（不推荐公网暴露时使用）。
