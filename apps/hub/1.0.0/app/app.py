@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""hub — 家里数据聚合服务。
+
+把各数据源聚合成简单 JSON 接口供 Homepage customapi widget 读取。
+按模块分路由，新增数据源时加一个模块函数并在 ROUTES 注册即可。
+
+当前模块：
+  GET /openresty/stats  OpenResty 网站统计（经 1Panel MCP list_websites）
+  GET /ugreen/stats     绿联 NAS 状态（官方访问令牌 OpenCLI）
+  GET /ikuai/stats      iKuai 路由器状态（4.0 API 令牌）
+  GET /health           健康检查
+
+纯标准库，无第三方依赖。环境变量：
+  MCP_URL     1Panel MCP 地址，默认 https://panel.zarus.pp.ua:8443/mcp
+  MCP_TOKEN   1Panel MCP 凭据 Token（必填，部署时填）
+  PORT        监听端口，默认 8766
+  CACHE_TTL   结果缓存秒数，默认 300
+  UGREEN_URL  绿联 NAS 地址，默认 https://10.10.10.10:9443
+  UGREEN_API_TOKEN  绿联官方访问令牌（桌面端绿联云→个人中心→本地账号→访问与授权→访问令牌创建，勾任务监控只读）
+  IKUAI_URL   iKuai 地址，默认 http://10.10.10.1
+  IKUAI_API_TOKEN  iKuai 4.0 个人 API 令牌
+"""
+import json
+import os
+import ssl
+import struct
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+MCP_URL = os.environ.get("MCP_URL", "https://panel.zarus.pp.ua:8443/mcp")
+MCP_TOKEN = os.environ.get("MCP_TOKEN", "")
+PORT = int(os.environ.get("PORT", "8766"))
+CACHE_TTL = int(os.environ.get("CACHE_TTL", "300"))
+TIMEOUT = float(os.environ.get("MCP_TIMEOUT", "15"))
+
+
+def log(msg):
+    print(f"[hub] {msg}", file=sys.stderr, flush=True)
+
+
+# ---------- 通用缓存 ----------
+_cache = {}
+_cache_lock = threading.Lock()
+
+
+def cached(key, producer, ttl=None):
+    now = time.time()
+    with _cache_lock:
+        hit = _cache.get(key)
+        if hit and now - hit[0] < (CACHE_TTL if ttl is None else ttl):
+            return hit[1]
+    data = producer()
+    with _cache_lock:
+        _cache[key] = (now, data)
+    return data
+
+
+# ---------- 1Panel MCP 客户端 ----------
+def mcp_call(tool, arguments=None):
+    """JSON-RPC tools/call，返回解析后的 result 对象。失败抛异常。"""
+    if not MCP_TOKEN:
+        raise RuntimeError("MCP_TOKEN 未配置")
+    body = json.dumps({
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": tool, "arguments": arguments or {}},
+    }).encode()
+    req = urllib.request.Request(MCP_URL, data=body, method="POST")
+    req.add_header("Content-Type", "application/json")
+    req.add_header("Accept", "application/json, text/event-stream")
+    req.add_header("Authorization", f"Bearer {MCP_TOKEN}")
+    ctx = ssl.create_default_context()
+    with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    if "error" in payload:
+        raise RuntimeError(f"MCP error: {payload['error']}")
+    content = payload.get("result", {}).get("content", [])
+    if not content:
+        raise RuntimeError("MCP 返回为空")
+    text = content[0].get("text", "")
+    parsed = json.loads(text)
+    if isinstance(parsed, dict) and parsed.get("code"):
+        raise RuntimeError(f"MCP {parsed.get('code')}: {parsed.get('message')}")
+    return parsed.get("result", parsed)
+
+
+# ---------- 模块：OpenResty ----------
+def openresty_stats():
+    result = mcp_call("list_websites")
+    items = result.get("items", []) if isinstance(result, dict) else []
+    total = len(items)
+    running = sum(1 for i in items if str(i.get("status", "")).lower() == "running")
+    # 证书到期取最早的一张
+    expires = []
+    for i in items:
+        raw = i.get("sslExpireDate")
+        if raw:
+            try:
+                expires.append(datetime.fromisoformat(raw.replace("Z", "+00:00")))
+            except ValueError:
+                pass
+    ssl_expire = ""
+    ssl_days = None
+    if expires:
+        soonest = min(expires)
+        ssl_expire = soonest.strftime("%Y-%m-%d")
+        ssl_days = (soonest - datetime.now(timezone.utc)).days
+    return {
+        "total": total,
+        "running": running,
+        "ssl_days": ssl_days,
+        "ssl_expire": ssl_expire,
+    }
+
+
+# ---------- 模块：绿联 NAS（UGOS Pro） ----------
+UGREEN_URL = os.environ.get("UGREEN_URL", "https://10.10.10.10:9443").rstrip("/")
+UGREEN_API_TOKEN = os.environ.get("UGREEN_API_TOKEN", "")
+
+
+def _pb_varint(data, i):
+    shift = result = 0
+    while True:
+        b = data[i]; i += 1
+        result |= (b & 0x7F) << shift
+        if not b & 0x80:
+            return result, i
+        shift += 7
+
+
+def _pb_fields(data):
+    """通用 protobuf 解码：返回 {field_number: [(wire_type, value), ...]}"""
+    fields, i = {}, 0
+    while i < len(data):
+        tag, i = _pb_varint(data, i)
+        num, wire = tag >> 3, tag & 7
+        if wire == 0:
+            val, i = _pb_varint(data, i)
+        elif wire == 1:
+            val = struct.unpack("<d", data[i:i+8])[0]; i += 8
+        elif wire == 2:
+            length, i = _pb_varint(data, i)
+            val = data[i:i+length]; i += length
+        elif wire == 5:
+            val = struct.unpack("<f", data[i:i+4])[0]; i += 4
+        else:
+            raise RuntimeError(f"protobuf wire type {wire} 不支持")
+        fields.setdefault(num, []).append((wire, val))
+    return fields
+
+
+def _ugreen_opencli(method_path):
+    """官方访问令牌调 OpenCLI：POST /ugreen/opencli/v1/<socket>/<method>，protobuf。"""
+    url = UGREEN_URL + "/ugreen/opencli/v1/" + method_path
+    req = urllib.request.Request(url, data=b"", method="POST")
+    req.add_header("Authorization", f"Bearer {UGREEN_API_TOKEN}")
+    req.add_header("Content-Type", "application/x-protobuf")
+    req.add_header("Accept", "application/x-protobuf")
+    req.add_header("X-OpenCLI-Body-Format", "protobuf")
+    ctx = ssl._create_unverified_context()
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as resp:
+            code = resp.headers.get("X-GRPC-Code", "0")
+            body = resp.read()
+            if code != "0":
+                raise RuntimeError(f"OpenCLI gRPC code={code}: {body[:200]!r}")
+            return body
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"OpenCLI HTTP {e.code}: {e.read()[:200]!r}")
+
+
+def _ugreen_stats_token():
+    # taskcenter.RunOverview: 1 cpu_used_percent(double) 2 cpu_temperature(int32)
+    # 4 mem_used_percent(double)；硬盘健康走 storage PoolList 太重，令牌模式留空
+    body = _ugreen_opencli(
+        "ugreen.taskmgr.internal.grpc/taskserv.TaskManage/GetRunOverview")
+    f = _pb_fields(body)
+    def get(num):
+        return f[num][0][1] if num in f else None
+    return {
+        "cpu": round(get(1), 1) if get(1) is not None else None,
+        "cpu_temp": get(2),
+        "mem": round(get(4), 1) if get(4) is not None else None,
+        "disk_status": "",
+    }
+
+
+def ugreen_stats():
+    if not UGREEN_API_TOKEN:
+        raise RuntimeError("UGREEN_API_TOKEN 未配置")
+    return _ugreen_stats_token()
+
+
+# ---------- 模块：iKuai ----------
+IKUAI_URL = os.environ.get("IKUAI_URL", "http://10.10.10.1").rstrip("/")
+IKUAI_API_TOKEN = os.environ.get("IKUAI_API_TOKEN", "")
+
+
+def _ikuai_open(req):
+    ctx = ssl._create_unverified_context()
+    with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _ikuai_token_get(path):
+    req = urllib.request.Request(IKUAI_URL + "/api/v4.0" + path, method="GET")
+    req.add_header("Authorization", f"Bearer {IKUAI_API_TOKEN}")
+    req.add_header("Accept", "application/json")
+    body = _ikuai_open(req)
+    if body.get("code") != 0:
+        raise RuntimeError(f"iKuai API {path} error: {body.get('message') or body.get('code')}")
+    return body.get("results") or {}
+
+
+def _pct(v):
+    try:
+        return float(str(v).rstrip("%"))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def ikuai_stats():
+    if not IKUAI_API_TOKEN:
+        raise RuntimeError("IKUAI_API_TOKEN 未配置")
+    si = _ikuai_token_get("/monitoring/system").get("sysinfo") or {}
+    online = None
+    try:
+        r = _ikuai_token_get("/monitoring/terminals")
+        online = len(r.get("data") or r.get("list") or [])
+    except Exception:
+        pass
+    cpu_list = [_pct(x) for x in (si.get("cpu") or [])]
+    mem = si.get("memory") or {}
+    stream = si.get("stream") or {}
+    uptime = si.get("uptime")
+    if isinstance(uptime, (int, float)):
+        d, rem = divmod(int(uptime), 86400); h = rem // 3600
+        uptime = f"{d}天{h}小时" if d else f"{h}小时"
+    return {
+        "cpu": round(sum(cpu_list) / len(cpu_list), 1) if cpu_list else None,
+        "mem": _pct(mem.get("used")) if mem.get("used") is not None else None,
+        "online_devices": online,
+        "connect_num": int(stream.get("connect_num") or 0) or (
+            int(stream.get("tcp_connect_num") or 0) + int(stream.get("udp_connect_num") or 0)),
+        "upload_speed": int(stream.get("upload") or 0),
+        "download_speed": int(stream.get("download") or 0),
+        "uptime": uptime,
+    }
+
+
+# ---------- 路由注册（新增数据源在这里加） ----------
+ROUTES = {
+    "/openresty/stats": lambda: cached("openresty", openresty_stats),
+    "/ugreen/stats": lambda: cached("ugreen", ugreen_stats, ttl=30),
+    "/ikuai/stats": lambda: cached("ikuai", ikuai_stats, ttl=15),
+}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        path = self.path.split("?")[0].rstrip("/") or "/"
+        if path == "/health":
+            return self._send(200, b"ok", "text/plain")
+        producer = ROUTES.get(path)
+        if producer is None:
+            return self._json(404, {"error": f"unknown route: {path}"})
+        try:
+            self._json(200, producer())
+        except Exception as e:  # 上游失败返回明确错误，不崩
+            log(f"{path} failed: {e}")
+            self._json(502, {"error": str(e)})
+
+    def _json(self, code, obj):
+        self._send(code, json.dumps(obj, ensure_ascii=False).encode(),
+                   "application/json; charset=utf-8")
+
+    def _send(self, code, body, ctype):
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, fmt, *args):
+        log(fmt % args)
+
+
+if __name__ == "__main__":
+    log(f"hub listening on :{PORT}, routes={sorted(ROUTES)}")
+    ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
