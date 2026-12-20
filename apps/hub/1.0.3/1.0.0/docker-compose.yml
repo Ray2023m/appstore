@@ -1,15 +1,15 @@
 services:
   hub:
     container_name: ${CONTAINER_NAME}
-    image: ghcr.io/ray2023m/hub:1.0.1
+    image: ghcr.io/ray2023m/hub:1.0.3
     restart: always
     networks:
       - 1panel-network
     ports:
       - "${PANEL_APP_PORT_HTTP}:8766"
     environment:
-      - PANEL_URL=${PANEL_URL}
-      - PANEL_API_KEY=${PANEL_API_KEY}
+      - MCP_URL=${MCP_URL}
+      - MCP_TOKEN=${MCP_TOKEN}
       - UGREEN_URL=${UGREEN_URL}
       - UGREEN_API_TOKEN=${UGREEN_API_TOKEN}
       - IKUAI_URL=${IKUAI_URL}
