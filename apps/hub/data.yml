@@ -1,1 +1,21 @@
-name: hub
+name: hub 聚合
+tags:
+  - Tool
+  - Local
+title: hub 家里数据聚合
+description: 聚合家里各数据源为简单 JSON 接口，供 Homepage widget 显示
+additionalProperties:
+  key: hub
+  name: hub 聚合
+  tags:
+    - Tool
+    - Local
+  shortDescZh: 聚合 OpenResty 等数据源，供 Homepage 显示
+  shortDescEn: Aggregate home data sources for Homepage widgets
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: ""
+  github: ""
+  document: ""
