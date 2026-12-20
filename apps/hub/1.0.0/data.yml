@@ -1,0 +1,51 @@
+additionalProperties:
+  formFields:
+    - default: 8766
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: 端口
+      required: true
+      rule: paramPort
+      type: number
+    - default: https://panel.zarus.pp.ua:8443/mcp
+      envKey: MCP_URL
+      labelEn: 1Panel MCP URL
+      labelZh: 1Panel MCP 地址
+      required: true
+      rule: paramCommon
+      type: text
+    - default: ""
+      envKey: MCP_TOKEN
+      labelEn: 1Panel MCP Token
+      labelZh: 1Panel MCP Token
+      required: true
+      rule: paramCommon
+      type: password
+    - default: https://10.10.10.10:9443
+      envKey: UGREEN_URL
+      labelEn: UGREEN NAS URL
+      labelZh: 绿联 NAS 地址
+      required: false
+      rule: paramCommon
+      type: text
+    - default: ""
+      envKey: UGREEN_API_TOKEN
+      labelEn: UGREEN Access Token
+      labelZh: 绿联访问令牌（官方）
+      required: false
+      rule: paramCommon
+      type: password
+    - default: http://10.10.10.1
+      envKey: IKUAI_URL
+      labelEn: iKuai URL
+      labelZh: iKuai 地址
+      required: false
+      rule: paramCommon
+      type: text
+    - default: ""
+      envKey: IKUAI_API_TOKEN
+      labelEn: iKuai API Token (4.0)
+      labelZh: iKuai API 令牌（4.0）
+      required: false
+      rule: paramCommon
+      type: password
