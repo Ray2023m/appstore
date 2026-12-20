@@ -5,7 +5,7 @@
 ## 接口
 
 - `GET /openresty/stats`：OpenResty 网站统计，经 1Panel 面板 API `POST /api/v2/websites/search` 获取（HMAC-SHA256 签名）。返回 `{"total":26,"running":26,"ssl_days":89,"ssl_expire":"2027-03-20"}`，缓存 5 分钟。上游失败返回 502 与错误信息。
-- `GET /ugreen/stats`：绿联 NAS 状态。官方访问令牌 OpenCLI 接口（`POST /ugreen/opencli/v1/ugreen.taskmgr.internal.grpc/taskserv.TaskManage/GetRunOverview`，Bearer 令牌 + protobuf，取 CPU/温度/内存，disk_status 留空）。返回 `{"cpu":12.3,"cpu_temp":45,"mem":56.7,"disk_status":""}`。
+- `GET /ugreen/stats`：绿联 NAS 状态。官方访问令牌 OpenCLI 接口（`POST /ugreen/opencli/v1/ugreen.taskmgr.internal.grpc/taskserv.TaskManage/GetRunOverview`，Bearer 令牌 + protobuf，取 CPU/温度/内存/硬盘状态，硬盘状态取 RunOverview.disks 中最严重一块：正常/警告/危险/故障，异常时带盘名）。返回 `{"cpu":12.3,"cpu_temp":45,"mem":56.7,"disk_status":"正常"}`。
   - 令牌开通：桌面端「绿联云」客户端 → 个人中心 → 本地账号 → 访问与授权 → 访问令牌 → 创建（网页控制面板无此入口），只勾**任务监控**（及需要的存储）只读权限；令牌只显示一次，权限建后不可改，缺权限需重建。
 - `GET /ikuai/stats`：iKuai 状态。用官方个人 API 令牌（OpenAPI v4，Bearer）调 `/api/v4.0/monitoring/system`。
   - 令牌开通：iKuai 4.0 路由器后台 → 系统设置 → 个人令牌（或账户设置/爱快云 → 新建 API 令牌），只显示一次，创建后立刻复制。返回 `{"cpu":..,"mem":..,"online_devices":..,"connect_num":..,"upload_speed":..,"download_speed":..,"uptime":"x天x小时"}`。
