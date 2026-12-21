@@ -15,7 +15,7 @@
 - `GET /portainer/stats`：Portainer 容器统计。API Key 调 Docker API。返回 running/stopped/total/running_percent/images/volumes/networks。缓存 30 秒。
   - 令牌开通：Portainer 右上角用户名 → My Account → Access tokens → Add access token。
 - `GET /peanut/stats`：PeaNUT UPS 状态。调 `/api/v1/devices/{ups}`，电压等变量缺失时补拉 `/vars` 全表合并；键名点/下划线、值带单位或 `{"value": ...}` 嵌套均容错。返回 battery_charge/battery_runtime/battery_runtime_min/battery_voltage/battery_voltage_nominal/ups_load/ups_status/online/input_voltage/input_voltage_nominal/input_frequency/output_voltage/output_frequency/ups_power/ups_temperature/model。缓存 30 秒。`GET /peanut/raw` 透传原始数据（脱敏）对照变量名。
-- `POST /emby/play/{条目id}`：Emby 继续观看直达播放。Emby web 的 videoosd 播放页不接受条目参数、官方无直达起播 URL，前端先开播放器页让 web 会话上线，再借订阅卡 Emby 型 widget 的 Pause 通道 POST 到 `/emby/Sessions/{条目id}/Playing/Pause`，hub 找 Emby web 会话发远程控制 PlayNow（续播位置查条目 UserData 补齐）；会话未上线回 409，前端重试。
+- `POST /emby/play/{条目id}`：Emby 继续观看直达播放。Emby web 的 videoosd 播放页不接受条目参数、官方无直达起播 URL，前端先开条目详情页让 web 会话上线（失败也能手动点播），再借订阅卡 Emby 型 widget 的 Pause 通道 POST 到 `/emby/Sessions/{条目id}/Playing/Pause`，hub 找最近活跃的 Emby web 会话发远程控制 PlayNow（官方 query 参数 + PlayRequest JSON，续播位置查条目 UserData 补齐）。不以 `SupportsRemoteControl` 过滤会话（控制 WebSocket 未连上时它为 false，旧版因此永远回 409 起不了播）；发完轮询确认 `NowPlayingItem` 对上才回成功，未确认/会话未上线回 409，前端重试重发。`GET /emby/sessions-debug` 脱敏看会话状态排查起播。
 - `GET /mp/subscribe-air`（旧路径 `/subscribe-air` 同样可用）：MoviePilot 订阅下一集播出日期聚合，替代 mp-subscribe-air。服务端拉订阅列表，电视剧逐部拉季排期、电影拉媒体详情，返回数组 `[{media_id,name,type,season,next_episode,next_air_date,release_date}]`，缓存 10 分钟，上游失败回旧缓存。Homepage 迁移：聚合变量 `HOMEPAGE_VAR_MP_AGGREGATOR` 改指 hub 端口 8766（旧路径 `/subscribe-air` 不变），验证后可下线 mp-subscribe-air。
 - `GET /health`：健康检查，返回 `ok`。
 
