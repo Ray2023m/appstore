@@ -15,9 +15,8 @@
 - `GET /portainer/stats`：Portainer 容器统计。API Key 调 Docker API。返回 running/stopped/total/running_percent/images/volumes/networks。缓存 30 秒。
   - 令牌开通：Portainer 右上角用户名 → My Account → Access tokens → Add access token。
 - `GET /peanut/stats`：PeaNUT UPS 状态。调 `/api/v1/devices/{ups}`，电压等变量缺失时补拉 `/vars` 全表合并；键名点/下划线、值带单位或 `{"value": ...}` 嵌套均容错。返回 battery_charge/battery_runtime/battery_runtime_min/battery_voltage/battery_voltage_nominal/ups_load/ups_status/online/input_voltage/input_voltage_nominal/input_frequency/output_voltage/output_frequency/ups_power/ups_temperature/model。缓存 30 秒。`GET /peanut/raw` 透传原始数据（脱敏）对照变量名。
-- `POST /qb/toggle-top`：qBittorrent 暂停/恢复进度最靠前的下载任务（有下载中先暂停它，没有则恢复已暂停中进度最靠前的），返回 `{ok,action,name}`。Homepage 原生 qB widget 只读、customapi 代理不放行动态 endpoint，胶囊按钮借订阅卡 Emby 型 widget 的 Pause 通道 POST 到 `/emby/Sessions/qb/Playing/Pause`，hub 同样处理。qB v5 用 stop/start、v4 自动回退 pause/resume。
 - `POST /emby/play/{条目id}`：Emby 继续观看直达播放。Emby web 的 videoosd 播放页不接受条目参数、官方无直达起播 URL，前端先开播放器页让 web 会话上线，再借订阅卡 Emby 型 widget 的 Pause 通道 POST 到 `/emby/Sessions/{条目id}/Playing/Pause`，hub 找 Emby web 会话发远程控制 PlayNow（续播位置查条目 UserData 补齐）；会话未上线回 409，前端重试。
-- `GET /mp/subscribe-air`（旧路径 `/subscribe-air` 同样可用）：MoviePilot 订阅下一集播出日期聚合，替代 mp-subscribe-air。服务端拉订阅列表，电视剧逐部拉季排期、电影拉媒体详情，返回数组 `[{media_id,name,type,season,next_episode,next_air_date,release_date}]`，缓存 10 分钟，上游失败回旧缓存。Homepage 迁移：1.0.10 起 hub 同时监听旧 mp-subscribe-air 的 8765 端口，聚合变量不用改、前端不变，可下线 mp-subscribe-air。
+- `GET /mp/subscribe-air`（旧路径 `/subscribe-air` 同样可用）：MoviePilot 订阅下一集播出日期聚合，替代 mp-subscribe-air。服务端拉订阅列表，电视剧逐部拉季排期、电影拉媒体详情，返回数组 `[{media_id,name,type,season,next_episode,next_air_date,release_date}]`，缓存 10 分钟，上游失败回旧缓存。Homepage 迁移：聚合变量 `HOMEPAGE_VAR_MP_AGGREGATOR` 改指 hub 端口 8766（旧路径 `/subscribe-air` 不变），验证后可下线 mp-subscribe-air。
 - `GET /health`：健康检查，返回 `ok`。
 
 ## 安装参数
@@ -42,8 +41,6 @@
 | PeaNUT 账密 | 开了 Basic 鉴权才填 | 空 |
 | Emby 地址 | Emby 局域网地址 | 示例 `http://192.168.1.10:8096` |
 | Emby API 密钥 | 与 Homepage Emby widget 同一把 | 继续观看直达播放必填 |
-| qBittorrent 地址 | qB WebUI 地址 | 示例 `http://192.168.1.10:8080` |
-| qBittorrent 账密 | WebUI 登录账密，胶囊暂停/恢复控制用 | 控制必填 |
 | MoviePilot 地址 | MoviePilot 局域网地址 | 示例 `http://192.168.1.10:3000` |
 | MoviePilot API Key | MoviePilot API Key | 订阅播出聚合必填 |
 
