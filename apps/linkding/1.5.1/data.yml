@@ -31,3 +31,11 @@ additionalProperties:
       labelZh: 时区
       required: true
       type: text
+    - default: ""
+      edit: true
+      envKey: LD_CSRF_TRUSTED_ORIGINS
+      labelEn: CSRF Trusted Origin
+      labelZh: CSRF 可信来源（反代访问地址，带端口）
+      required: false
+      rule: paramExtUrl
+      type: text

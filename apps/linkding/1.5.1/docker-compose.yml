@@ -13,6 +13,7 @@ services:
       - TZ=${TZ:-Asia/Shanghai}
       - LD_SUPERUSER_NAME=${LD_SUPERUSER_NAME}
       - LD_SUPERUSER_PASSWORD=${LD_SUPERUSER_PASSWORD}
+      - LD_CSRF_TRUSTED_ORIGINS=${LD_CSRF_TRUSTED_ORIGINS:-}
       - LD_BROWSER_ENGINE=chromium
       - LANG=C.UTF-8
       - LC_ALL=C.UTF-8
