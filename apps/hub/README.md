@@ -17,6 +17,8 @@
 - `GET /peanut/stats`：PeaNUT UPS 状态。调 `/api/v1/devices/{ups}`，电压等变量缺失时补拉 `/vars` 全表合并；键名点/下划线、值带单位或 `{"value": ...}` 嵌套均容错。返回 battery_charge/battery_runtime/battery_runtime_min/battery_voltage/battery_voltage_nominal/ups_load/ups_status/online/input_voltage/input_voltage_nominal/input_frequency/output_voltage/output_frequency/ups_power/ups_temperature/model。缓存 30 秒。`GET /peanut/raw` 透传原始数据（脱敏）对照变量名。
 - `GET /mp/subscribe-air`（旧路径 `/subscribe-air` 同样可用）：MoviePilot 订阅下一集播出日期聚合，替代 mp-subscribe-air。服务端拉订阅列表，电视剧逐部拉季排期、电影拉媒体详情，返回数组 `[{media_id,name,type,season,next_episode,next_air_date,release_date}]`，缓存 10 分钟，上游失败回旧缓存。Homepage 迁移：聚合变量 `HOMEPAGE_VAR_MP_AGGREGATOR` 改指 hub 端口 8766（旧路径 `/subscribe-air` 不变），验证后可下线 mp-subscribe-air。
 - `GET /lol/bilibili`：LoL B站关联聚合。拉哔哩哔哩英雄联盟赛事官方号（mid 50329118）的合集/系列列表并解析稿件标题（如「【2026全球总决赛】11月6日 DK vs BLG」）为 `{league,year,split,month,day,teams,title,bvid,url}`。LPL 自 2025 年起每年三个赛段、合集按赛段分开建：最新年份一/二/三赛段合集全取，外加无年份的跨年复用合集（如「LPL第三赛段」一个合集装两年第三赛段）和上一年最高赛段合集做跨年过渡，非赛段合集（全明星采访等）不取；FST（全球先锋赛）/Worlds/MSI/EWC 每年一届、按年建合集，最新年与上一年全部合集全取（同年赛季合集与系列并存、稿件不完全重叠时靠 bvid 去重，如「英雄联盟S16」赛季合集按 Worlds 认；无年份旧通用合集不取；EWC 目前只有 2026 合集）。最新合集按 (年份, 赛段序号) 识别、不按视频总数（新赛段刚开视频少），复用合集的年份以稿件标题为准。返回 `{mid,lists_url,collections:{联赛:{name,url,year,split,total}},videos:[...],live:{live_status,room_id,url,title},updated_at}`。取数按赛程走、不全天高频查：直播状态（6 号直播间）只在比赛时间查、缓存 60 秒；比赛日及完赛后回放还没出的 72 小时内合集/回放缓存 30 分钟补查（回放全部到齐提前停）；无比赛合集缓存 12 小时、不查直播。合集稿件增量取数：刷新先拉合集列表比对各合集稿件总数，没变化的合集用上次解析结果、不拉稿件页，只有总数变化/新合集才拉它自己的稿件（全量一次约 26 个 B站请求，增量无变化只剩列表 4 个）。赛程读 LoL 官方接口，需在安装表单填 `LOL_ESPORTS_API_KEY`（与 Homepage LoL widget 同一个 key，可选）；留空或赛程接口失败时退回全天合集 30 分钟/直播 60 秒。上游失败回旧缓存或兜底链接，不报错。Homepage LoL 卡据此：已完赛悬停播放钮跳回放、直播跳直播间、未开赛跳合集。其余可选环境变量：`LOL_BILI_MID`/`LOL_BILI_LIVE_ROOM`/`LOL_BILI_CACHE_TTL`/`LOL_BILI_IDLE_TTL`。
+- `GET /astro`：本地天文计算（零密钥、零外部 API）。按表单填写的纬度/经度/城市名返回日出、日落、昼长、月出、月落、月龄、月亮亮面比例、月相名、盈亏、下次满月与当前是否白天，供 Homepage 月相卡按昼夜切换月面颜色。
+- `GET /holiday`：节假日与节气。法定假期数据取 holiday-cn 年度 JSON 并缓存 24 小时（上游失败回旧缓存），农历与二十四节气本地推算；返回下一个法定假期与连休天数、距周末、最近调休上班、农历日期、节气/重大节日及习俗文案与大卡判定（当天大卡、临近 3 天中等提示、平时隐藏）。
 - `GET /health`：健康检查，返回 `ok`。
 
 ## 安装参数
@@ -42,8 +44,11 @@
 | PeaNUT 密码 | 开了 Basic 鉴权才填 | 空 |
 | MoviePilot 地址 | MoviePilot 局域网地址 | 示例 `http://192.168.1.10:3000` |
 | MoviePilot API Key | MoviePilot API Key | 订阅播出聚合必填 |
+| 纬度 | 天文计算用纬度 | 默认北京坐标占位 |
+| 经度 | 天文计算用经度 | 默认北京坐标占位 |
+| 城市名 | 月相卡显示的城市名 | 北京 |
 
-镜像为预构建的 `ghcr.io/ray2023m/hub:<版本>`（当前 1.0.18），安装时直接拉取。
+镜像为预构建的 `ghcr.io/ray2023m/hub:<版本>`（当前 1.0.21），安装时直接拉取。
 
 ## Homepage 接入
 
