@@ -1,0 +1,124 @@
+additionalProperties:
+  formFields:
+    - default: 8766
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: 端口
+      required: true
+      rule: paramPort
+      type: number
+    - default: http://127.0.0.1:8080
+      envKey: PANEL_URL
+      labelEn: 1Panel URL
+      labelZh: 1Panel 面板地址
+      required: true
+      rule: paramExtUrl
+      type: text
+    - default: ""
+      envKey: PANEL_API_KEY
+      labelEn: 1Panel API Key
+      labelZh: 1Panel API Key
+      required: true
+      type: password
+    - default: https://192.168.1.10:9443
+      envKey: UGREEN_URL
+      labelEn: UGREEN NAS URL
+      labelZh: 绿联 NAS 地址（局域网 IP:9443，勿填域名）
+      required: false
+      rule: paramExtUrl
+      type: text
+    - default: ""
+      envKey: UGREEN_API_TOKEN
+      labelEn: UGREEN Access Token
+      labelZh: 绿联访问令牌（官方）
+      required: false
+      type: password
+    - default: http://192.168.1.1
+      envKey: IKUAI_URL
+      labelEn: iKuai URL
+      labelZh: iKuai 地址
+      required: false
+      rule: paramExtUrl
+      type: text
+    - default: ""
+      envKey: IKUAI_API_TOKEN
+      labelEn: iKuai API Token (4.0)
+      labelZh: iKuai API 令牌（4.0）
+      required: false
+      type: password
+    - default: https://192.168.1.2:8006
+      envKey: PVE_URL
+      labelEn: Proxmox VE URL
+      labelZh: Proxmox VE 地址
+      required: false
+      rule: paramExtUrl
+      type: text
+    - default: ""
+      envKey: PVE_TOKEN
+      labelEn: PVE API Token
+      labelZh: PVE API Token（user@realm!tokenid=secret）
+      required: false
+      type: password
+    - default: ""
+      envKey: PVE_NODE
+      labelEn: PVE Node
+      labelZh: PVE 节点名（留空自动）
+      required: false
+      type: text
+    - default: http://192.168.1.8:9000
+      envKey: PORTAINER_URL
+      labelEn: Portainer URL
+      labelZh: Portainer 地址
+      required: false
+      rule: paramExtUrl
+      type: text
+    - default: ""
+      envKey: PORTAINER_API_KEY
+      labelEn: Portainer API Key
+      labelZh: Portainer API Key
+      required: false
+      type: password
+    - default: "1"
+      envKey: PORTAINER_ENV
+      labelEn: Portainer Env ID
+      labelZh: Portainer 环境 ID
+      required: false
+      type: text
+    - default: http://192.168.1.10:5380
+      envKey: PEANUT_URL
+      labelEn: PeaNUT URL
+      labelZh: PeaNUT 地址
+      required: false
+      rule: paramExtUrl
+      type: text
+    - default: ups0
+      envKey: PEANUT_UPS
+      labelEn: UPS Name
+      labelZh: UPS 名
+      required: false
+      type: text
+    - default: ""
+      envKey: PEANUT_USERNAME
+      labelEn: PeaNUT Username
+      labelZh: PeaNUT 用户名（无鉴权留空）
+      required: false
+      type: text
+    - default: ""
+      envKey: PEANUT_PASSWORD
+      labelEn: PeaNUT Password
+      labelZh: PeaNUT 密码（无鉴权留空）
+      required: false
+      type: password
+    - default: http://192.168.1.10:3000
+      envKey: MP_URL
+      labelEn: MoviePilot URL
+      labelZh: MoviePilot 地址（订阅播出聚合用）
+      required: false
+      rule: paramExtUrl
+      type: text
+    - default: ""
+      envKey: MP_API_KEY
+      labelEn: MoviePilot API Key
+      labelZh: MoviePilot API Key（订阅播出聚合用）
+      required: false
+      type: password
