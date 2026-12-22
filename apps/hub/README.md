@@ -16,6 +16,7 @@
   - 令牌开通：Portainer 右上角用户名 → My Account → Access tokens → Add access token。
 - `GET /peanut/stats`：PeaNUT UPS 状态。调 `/api/v1/devices/{ups}`，电压等变量缺失时补拉 `/vars` 全表合并；键名点/下划线、值带单位或 `{"value": ...}` 嵌套均容错。返回 battery_charge/battery_runtime/battery_runtime_min/battery_voltage/battery_voltage_nominal/ups_load/ups_status/online/input_voltage/input_voltage_nominal/input_frequency/output_voltage/output_frequency/ups_power/ups_temperature/model。缓存 30 秒。`GET /peanut/raw` 透传原始数据（脱敏）对照变量名。
 - `GET /mp/subscribe-air`（旧路径 `/subscribe-air` 同样可用）：MoviePilot 订阅下一集播出日期聚合，替代 mp-subscribe-air。服务端拉订阅列表，电视剧逐部拉季排期、电影拉媒体详情，返回数组 `[{media_id,name,type,season,next_episode,next_air_date,release_date}]`，缓存 10 分钟，上游失败回旧缓存。Homepage 迁移：聚合变量 `HOMEPAGE_VAR_MP_AGGREGATOR` 改指 hub 端口 8766（旧路径 `/subscribe-air` 不变），验证后可下线 mp-subscribe-air。
+- `GET /lol/bilibili`：LoL B站关联聚合。拉哔哩哔哩英雄联盟赛事官方号（mid 50329118）的合集/系列列表，挑 LPL/Worlds/MSI/EWC 每联赛最近两个合集，解析稿件标题（如「【2026全球总决赛】11月6日 DK vs BLG」）为 `{league,year,month,day,teams,title,bvid,url}`。返回 `{mid,lists_url,collections:{联赛:{name,url,year,total}},videos:[...],live:{live_status,room_id,url,title},updated_at}`。合集/回放缓存 30 分钟，直播状态（6 号直播间）单独缓存 60 秒及时更新；上游失败回旧缓存或兜底链接，不报错。Homepage LoL 卡据此：已完赛悬停播放钮跳回放、直播跳直播间、未开赛跳合集。无新增安装参数（`LOL_BILI_MID`/`LOL_BILI_LIVE_ROOM`/`LOL_BILI_CACHE_TTL` 可选环境变量）。
 - `GET /health`：健康检查，返回 `ok`。
 
 ## 安装参数
@@ -42,11 +43,11 @@
 | MoviePilot 地址 | MoviePilot 局域网地址 | 示例 `http://192.168.1.10:3000` |
 | MoviePilot API Key | MoviePilot API Key | 订阅播出聚合必填 |
 
-镜像为预构建的 `ghcr.io/ray2023m/hub:<版本>`（当前 1.0.16），安装时直接拉取。
+镜像为预构建的 `ghcr.io/ray2023m/hub:<版本>`（当前 1.0.17），安装时直接拉取。
 
 ## Homepage 接入
 
-各卡 widget 分别指向 hub 对应接口（`/openresty/stats`、`/panel/stats`、`/ugreen/stats`、`/ikuai/stats`、`/proxmox/stats`、`/peanut/stats`、`/mp/subscribe-air`），如 OpenResty 卡指向 `http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8766/openresty/stats`，无需新增 Homepage 环境变量。Emby/qBittorrent 不经 hub：Homepage 用其原生 widget，继续观看直接跳 Emby 本体播放。
+各卡 widget 分别指向 hub 对应接口（`/openresty/stats`、`/panel/stats`、`/ugreen/stats`、`/ikuai/stats`、`/proxmox/stats`、`/peanut/stats`、`/mp/subscribe-air`、`/lol/bilibili`），如 OpenResty 卡指向 `http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8766/openresty/stats`，无需新增 Homepage 环境变量。Emby/qBittorrent 不经 hub：Homepage 用其原生 widget，继续观看直接跳 Emby 本体播放。
 
 ## 安全提示
 
