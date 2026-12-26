@@ -20,12 +20,6 @@ additionalProperties:
     description:
         en: CUPS print server in Docker, add network printers via the web interface on port 631
         zh: CUPS 网络打印服务，网页添加 WiFi 打印机，配合反代可远程打印
-        zh-Hant: CUPS 網路列印服務，網頁新增 WiFi 印表機
-        ja: CUPS 印刷サーバー
-        ms: Pelayan cetakan CUPS
-        pt-br: Servidor de impressão CUPS
-        ru: Сервер печати CUPS
-        ko: CUPS 인쇄 서버
     architectures:
       - amd64
       - arm64

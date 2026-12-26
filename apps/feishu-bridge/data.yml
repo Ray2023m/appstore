@@ -20,12 +20,6 @@ additionalProperties:
     description:
         en: Feishu Open Platform bridge with long-connection events and a LAN API for sending messages and writing docs
         zh: 飞书开放平台桥接，长连接收消息，内网接口发消息与写文档
-        zh-Hant: 飛書開放平台橋接，長連接收訊息，內網介面發訊息與寫文件
-        ja: Feishu オープンプラットフォームのブリッジ
-        ms: Jambatan Feishu Open Platform
-        pt-br: Ponte da Feishu Open Platform
-        ru: Мост Feishu Open Platform
-        ko: Feishu 오픈 플랫폼 브리지
     architectures:
       - amd64
       - arm64
