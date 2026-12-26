@@ -1,0 +1,32 @@
+additionalProperties:
+  formFields:
+    - default: 8767
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: HTTP Port
+      labelZh: HTTP端口
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: true
+      envKey: FEISHU_APP_ID
+      labelEn: Feishu App ID
+      labelZh: 飞书 App ID
+      required: true
+      type: text
+    - default: ""
+      edit: true
+      envKey: FEISHU_APP_SECRET
+      labelEn: Feishu App Secret
+      labelZh: 飞书 App Secret
+      required: true
+      type: password
+    - default: ""
+      edit: true
+      envKey: BRIDGE_TOKEN
+      labelEn: Bridge Token
+      labelZh: 桥接接口令牌
+      required: true
+      random: true
+      type: password
