@@ -1,0 +1,171 @@
+additionalProperties:
+  formFields:
+  - default: 8766
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: PANEL_APP_PORT_HTTP
+    labelZh: HTTP端口
+    required: true
+    type: number
+    rule: paramPort
+  - default: http://127.0.0.1:8080
+    edit: true
+    envKey: PANEL_URL
+    labelEn: PANEL_URL
+    labelZh: 1Panel 面板地址
+    required: false
+    type: text
+    rule: paramExtUrl
+  - default: ''
+    edit: true
+    envKey: PANEL_API_KEY
+    labelEn: PANEL_API_KEY
+    labelZh: 1Panel API Key
+    required: false
+    type: password
+  - default: https://192.168.1.10:9443
+    edit: true
+    envKey: UGREEN_URL
+    labelEn: UGREEN_URL
+    labelZh: 绿联 NAS 地址
+    required: false
+    type: text
+    rule: paramExtUrl
+  - default: ''
+    edit: true
+    envKey: UGREEN_API_TOKEN
+    labelEn: UGREEN_API_TOKEN
+    labelZh: 绿联访问令牌
+    required: false
+    type: password
+  - default: http://192.168.1.1
+    edit: true
+    envKey: IKUAI_URL
+    labelEn: IKUAI_URL
+    labelZh: iKuai 路由器地址
+    required: false
+    type: text
+    rule: paramExtUrl
+  - default: ''
+    edit: true
+    envKey: IKUAI_API_TOKEN
+    labelEn: IKUAI_API_TOKEN
+    labelZh: iKuai API 令牌
+    required: false
+    type: password
+  - default: https://192.168.1.2:8006
+    edit: true
+    envKey: PVE_URL
+    labelEn: PVE_URL
+    labelZh: PVE 地址
+    required: false
+    type: text
+    rule: paramExtUrl
+  - default: ''
+    edit: true
+    envKey: PVE_TOKEN
+    labelEn: PVE_TOKEN
+    labelZh: PVE API Token
+    required: false
+    type: password
+  - default: ''
+    edit: true
+    envKey: PVE_NODE
+    labelEn: PVE_NODE
+    labelZh: PVE 节点名（留空自动）
+    required: false
+    type: text
+  - default: http://192.168.1.8:9000
+    edit: true
+    envKey: PORTAINER_URL
+    labelEn: PORTAINER_URL
+    labelZh: Portainer 地址
+    required: false
+    type: text
+    rule: paramExtUrl
+  - default: ''
+    edit: true
+    envKey: PORTAINER_API_KEY
+    labelEn: PORTAINER_API_KEY
+    labelZh: Portainer API Key
+    required: false
+    type: password
+  - default: '1'
+    edit: true
+    envKey: PORTAINER_ENV
+    labelEn: PORTAINER_ENV
+    labelZh: Portainer 环境 ID
+    required: false
+    type: text
+  - default: http://192.168.1.10:5380
+    edit: true
+    envKey: PEANUT_URL
+    labelEn: PEANUT_URL
+    labelZh: PeaNUT UPS 地址
+    required: false
+    type: text
+    rule: paramExtUrl
+  - default: ups0
+    edit: true
+    envKey: PEANUT_UPS
+    labelEn: PEANUT_UPS
+    labelZh: UPS 名
+    required: false
+    type: text
+  - default: ''
+    edit: true
+    envKey: PEANUT_USERNAME
+    labelEn: PEANUT_USERNAME
+    labelZh: PeaNUT 用户名
+    required: false
+    type: text
+  - default: ''
+    edit: true
+    envKey: PEANUT_PASSWORD
+    labelEn: PEANUT_PASSWORD
+    labelZh: PeaNUT 密码
+    required: false
+    type: password
+  - default: http://192.168.1.10:3000
+    edit: true
+    envKey: MP_URL
+    labelEn: MP_URL
+    labelZh: MoviePilot 地址
+    required: false
+    type: text
+    rule: paramExtUrl
+  - default: ''
+    edit: true
+    envKey: MP_API_KEY
+    labelEn: MP_API_KEY
+    labelZh: MoviePilot API Key
+    required: false
+    type: password
+  - default: 0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z
+    edit: true
+    envKey: LOL_ESPORTS_API_KEY
+    labelEn: LOL_ESPORTS_API_KEY
+    labelZh: LoL 赛程 API Key
+    required: false
+    type: text
+  - default: '39.9042'
+    edit: true
+    envKey: ASTRO_LAT
+    labelEn: ASTRO_LAT
+    labelZh: 纬度
+    required: false
+    type: text
+  - default: '116.4074'
+    edit: true
+    envKey: ASTRO_LON
+    labelEn: ASTRO_LON
+    labelZh: 经度
+    required: false
+    type: text
+  - default: 北京
+    edit: true
+    envKey: ASTRO_CITY
+    labelEn: ASTRO_CITY
+    labelZh: 城市名
+    required: false
+    type: text
