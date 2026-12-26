@@ -1,0 +1,31 @@
+name: CUPS 打印服务
+tags:
+    - 实用工具
+title: CUPS 网络打印服务，接管 WiFi 打印机供远程打印
+description: CUPS 网络打印服务，接管 WiFi 打印机供远程打印
+additionalProperties:
+    key: cups
+    name: CUPS 打印服务
+    tags:
+        - Tool
+    shortDescZh: CUPS 网络打印服务，接管 WiFi 打印机供远程打印
+    shortDescEn: CUPS print server for network printers
+    type: tool
+    crossVersionUpdate: true
+    limit: 0
+    recommend: 0
+    website: https://www.cups.org
+    github: https://gitlab.com/ydkn/docker-cups
+    document: https://www.cups.org/doc/
+    description:
+        en: CUPS print server in Docker, add network printers via the web interface on port 631
+        zh: CUPS 网络打印服务，网页添加 WiFi 打印机，配合反代可远程打印
+        zh-Hant: CUPS 網路列印服務，網頁新增 WiFi 印表機
+        ja: CUPS 印刷サーバー
+        ms: Pelayan cetakan CUPS
+        pt-br: Servidor de impressão CUPS
+        ru: Сервер печати CUPS
+        ko: CUPS 인쇄 서버
+    architectures:
+      - amd64
+      - arm64
