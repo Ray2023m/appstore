@@ -1,0 +1,25 @@
+name: 思源笔记
+tags:
+    - 实用工具
+title: 思源笔记，本地优先的个人知识管理系统
+description: 思源笔记，本地优先的个人知识管理系统
+additionalProperties:
+    key: siyuan
+    name: 思源笔记
+    tags:
+        - Tool
+    shortDescZh: 思源笔记，本地优先的个人知识管理系统
+    shortDescEn: SiYuan Note, local-first personal knowledge management
+    type: tool
+    crossVersionUpdate: true
+    limit: 0
+    recommend: 0
+    website: https://b3log.org/siyuan/
+    github: https://github.com/siyuan-note/siyuan
+    document: https://b3log.org/siyuan/
+    description:
+        en: SiYuan Note in Docker, block-based local-first note taking with web access on port 6806
+        zh: 思源笔记 Docker 版，块级引用、双向链接，网页访问端口 6806
+    architectures:
+      - amd64
+      - arm64
