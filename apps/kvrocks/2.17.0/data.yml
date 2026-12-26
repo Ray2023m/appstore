@@ -2,6 +2,7 @@ additionalProperties:
   formFields:
     - default: 6666
       envKey: PANEL_APP_PORT_HTTP
+      edit: true
       labelEn: Port
       labelZh: 端口
       label:

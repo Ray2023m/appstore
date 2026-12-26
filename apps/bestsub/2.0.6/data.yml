@@ -3,6 +3,7 @@ additionalProperties:
     # HTTP 端口
     - default: 9834
       envKey: PANEL_APP_PORT_HTTP
+      edit: true
       labelEn: HTTP Port
       labelZh: HTTP 端口
       label:
