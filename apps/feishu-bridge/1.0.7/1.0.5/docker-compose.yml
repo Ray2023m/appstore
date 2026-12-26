@@ -1,7 +1,7 @@
 services:
   feishu-bridge:
     container_name: ${CONTAINER_NAME}
-    image: ghcr.io/ray2023m/feishu-bridge:1.0.0
+    image: ghcr.io/ray2023m/feishu-bridge:1.0.7
     restart: unless-stopped
     networks:
       - 1panel-network
@@ -11,6 +11,8 @@ services:
       - FEISHU_APP_ID=${FEISHU_APP_ID}
       - FEISHU_APP_SECRET=${FEISHU_APP_SECRET}
       - BRIDGE_TOKEN=${BRIDGE_TOKEN}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - OWNER_OPEN_ID=${OWNER_OPEN_ID}
     labels:
       createdBy: "Apps"
 networks:
