@@ -1,6 +1,7 @@
 additionalProperties:
   formFields:
   - envKey: PANEL_APP_PORT_HTTP
+    edit: true
     default: 3001
     label:
       en: Web UI Port
@@ -19,6 +20,7 @@ additionalProperties:
     type: number
     rule: paramPort
   - envKey: TZ
+    edit: true
     default: Asia/Shanghai
     label:
       en: Time Zone
@@ -36,6 +38,7 @@ additionalProperties:
     required: true
     type: text
   - envKey: PUBLIC_WEB_ORIGIN
+    edit: true
     default: ''
     label:
       en: Public Web Origin
@@ -53,6 +56,7 @@ additionalProperties:
     required: false
     type: text
   - envKey: FILE_PUBLIC_ORIGIN
+    edit: true
     default: ''
     label:
       en: File Public Origin
