@@ -11,7 +11,6 @@ services:
       - ./data:/data
     environment:
       - PORT=8766
-      - HUB_ENV_FILE=/data/hub.env
       - PANEL_URL=${PANEL_URL:-}
       - PANEL_API_KEY=${PANEL_API_KEY:-}
       - UGREEN_URL=${UGREEN_URL:-}

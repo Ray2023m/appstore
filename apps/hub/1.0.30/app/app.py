@@ -560,10 +560,8 @@ def ikuai_stats():
     si = _ikuai_token_get("/monitoring/system").get("sysinfo") or {}
     online = None
     try:
-        r = _ikuai_token_get("/monitoring/terminals")
-        items = r.get("data") or r.get("list") or r.get("terminals") or []
-        if isinstance(items, dict):
-            items = items.get("data") or items.get("list") or []
+        r = _ikuai_token_get("/monitoring/clients-online?limit=500")
+        items = r.get("data") or r.get("list") or []
         online = int(r.get("total") or len(items))
     except Exception:
         pass
