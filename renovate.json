@@ -27,7 +27,8 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": [
         "ghcr.io/ray2023m/feishu-bridge",
-        "ghcr.io/ray2023m/hub"
+        "ghcr.io/ray2023m/hub",
+        "ghcr.io/ray2023m/mp-subscribe-air"
       ],
       "enabled": false
     }
