@@ -22,6 +22,14 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/liandu2024/ange-panel"],
       "versioning": "docker"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "ghcr.io/ray2023m/feishu-bridge",
+        "ghcr.io/ray2023m/hub"
+      ],
+      "enabled": false
     }
   ]
 }
