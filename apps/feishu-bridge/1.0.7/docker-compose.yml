@@ -1,7 +1,7 @@
 services:
   feishu-bridge:
     container_name: ${CONTAINER_NAME}
-    image: ghcr.io/ray2023m/feishu-bridge:1.0.7
+    image: ghcr.io/ray2023m/feishu-bridge:1.0.9
     restart: unless-stopped
     networks:
       - 1panel-network
