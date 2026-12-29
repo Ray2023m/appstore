@@ -1,0 +1,74 @@
+additionalProperties:
+  formFields:
+    - default: 9091
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Web UI Port
+      labelZh: Web 界面端口
+      required: true
+      rule: paramPort
+      type: number
+    - default: 51413
+      edit: true
+      envKey: PEER_PORT
+      labelEn: Peer Port
+      labelZh: Peer 端口（TCP/UDP）
+      required: true
+      rule: paramPort
+      type: number
+    - default: ./data/config
+      edit: true
+      envKey: CONFIG_DIR
+      labelEn: Config Directory
+      labelZh: 配置目录
+      required: true
+      type: text
+    - default: ./data/downloads
+      edit: true
+      envKey: DOWNLOAD_DIR
+      labelEn: Download Directory
+      labelZh: 下载目录
+      required: true
+      type: text
+    - default: ./data/watch
+      edit: true
+      envKey: WATCH_DIR
+      labelEn: Watch Directory
+      labelZh: 监控目录
+      required: false
+      type: text
+    - default: "1000"
+      edit: true
+      envKey: PUID
+      labelEn: PUID
+      labelZh: 运行用户 UID
+      required: false
+      type: text
+    - default: "1000"
+      edit: true
+      envKey: PGID
+      labelEn: PGID
+      labelZh: 运行用户 GID
+      required: false
+      type: text
+    - default: Asia/Shanghai
+      edit: true
+      envKey: TZ
+      labelEn: Timezone
+      labelZh: 时区
+      required: false
+      type: text
+    - default: ""
+      edit: true
+      envKey: TR_USER
+      labelEn: Web UI Username (optional)
+      labelZh: Web 界面用户名（可选）
+      required: false
+      type: text
+    - default: ""
+      edit: true
+      envKey: TR_PASS
+      labelEn: Web UI Password (optional)
+      labelZh: Web 界面密码（可选）
+      required: false
+      type: password

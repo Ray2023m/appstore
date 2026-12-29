@@ -1,0 +1,25 @@
+name: Transmission Web Control Next
+tags:
+    - 实用工具
+title: Transmission 管理界面（新 RPC 协议重写，参考 ronggang/transmission-web-control）
+description: Transmission 管理界面（新 RPC 协议重写，参考 ronggang/transmission-web-control）
+additionalProperties:
+    key: transmission-web-control-next
+    name: Transmission Web Control Next
+    tags:
+        - Tool
+    shortDescZh: Transmission 管理界面，新 JSON-RPC 2.0 协议重写，界面参考 ronggang/transmission-web-control（已归档）
+    shortDescEn: Transmission web UI rewritten for the new JSON-RPC 2.0 protocol, layout inspired by ronggang/transmission-web-control (archived)
+    type: tool
+    crossVersionUpdate: true
+    limit: 0
+    recommend: 0
+    website: https://transmissionbt.com
+    github: https://github.com/Ray2023m/transmission-web-control-next
+    document: https://github.com/Ray2023m/transmission-web-control-next
+    description:
+        en: Transmission web UI rewritten for the new JSON-RPC 2.0 protocol (Transmission 4.1.5 base), layout inspired by ronggang/transmission-web-control (archived, MIT). Independent rewrite, not the original project.
+        zh: Transmission 管理界面，采用新 JSON-RPC 2.0 协议重写（基于 Transmission 4.1.5），界面参考 ronggang/transmission-web-control（已归档，MIT）。独立重写实现，非原项目官方。
+    architectures:
+      - amd64
+      - arm64
