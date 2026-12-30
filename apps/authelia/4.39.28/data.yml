@@ -1,0 +1,78 @@
+additionalProperties:
+  formFields:
+    - default: 9091
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: 端口
+      required: true
+      rule: paramPort
+      type: number
+    - default: "auth.example.com"
+      edit: true
+      envKey: PORTAL_DOMAIN
+      labelEn: Authelia Domain (host, port allowed, no scheme)
+      labelZh: Authelia 访问域名（可带端口，不要写 https://）
+      required: true
+      type: text
+    - default: "example.com"
+      edit: true
+      envKey: PORTAL_COOKIE_DOMAIN
+      labelEn: Cookie Domain (root domain)
+      labelZh: Cookie 域名（根域名）
+      required: true
+      type: text
+    - default: "admin"
+      edit: true
+      envKey: PORTAL_ADMIN_USER
+      labelEn: Admin Username
+      labelZh: 管理员用户名
+      required: true
+      rule: paramCommon
+      type: text
+    - default: ""
+      edit: true
+      envKey: PORTAL_ADMIN_PASSWORD
+      labelEn: Admin Password
+      labelZh: 管理员密码
+      random: true
+      required: true
+      type: password
+    - default: "admin@example.com"
+      edit: true
+      envKey: PORTAL_ADMIN_EMAIL
+      labelEn: Admin Email
+      labelZh: 管理员邮箱
+      required: true
+      type: text
+    - default: "https://homepage.example.com/api/auth/callback/homepage-oidc"
+      edit: true
+      envKey: PORTAL_OIDC_REDIRECT_URI
+      labelEn: Homepage OIDC Redirect URI
+      labelZh: Homepage OIDC 回调地址（完整 URL）
+      required: true
+      rule: paramExtUrl
+      type: text
+    - default: "atrium"
+      edit: true
+      envKey: PORTAL_OIDC_CLIENT_ID
+      labelEn: OIDC Client ID
+      labelZh: OIDC Client ID（字母数字）
+      required: true
+      rule: paramCommon
+      type: text
+    - default: ""
+      edit: true
+      envKey: PORTAL_OIDC_CLIENT_SECRET
+      labelEn: OIDC Client Secret (fill the same value into Homepage)
+      labelZh: OIDC Client Secret（把同一个值填进 Homepage）
+      random: true
+      required: true
+      type: password
+    - default: "Asia/Shanghai"
+      edit: true
+      envKey: TZ
+      labelEn: Timezone
+      labelZh: 时区
+      required: true
+      type: text

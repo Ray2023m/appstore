@@ -1,0 +1,21 @@
+additionalProperties:
+  key: authelia
+  name: Authelia
+  tags:
+    - Tool
+    - Local
+  shortDescZh: 自托管单点登录与双因素认证门户，支持 OIDC
+  shortDescEn: Self-hosted single sign-on and two-factor portal with OIDC
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  website: https://www.authelia.com/
+  github: https://github.com/authelia/authelia
+  document: https://www.authelia.com/configuration/prologue/introduction/
+  description:
+    en: Authelia in Docker, an authentication and authorization server with two-factor and OpenID Connect provider support
+    zh: Authelia Docker 版，支持双因素认证与 OpenID Connect 的自托管单点登录门户
+  architectures:
+    - amd64
+    - arm64
+    - arm
