@@ -1,0 +1,7 @@
+/* Glance 自定义 CSS，通过 glance.yml 的 theme.custom-css-file 加载 */
+/* 在这里写自己的样式，例如透明背景： */
+/*
+html, body {
+  background: transparent !important;
+}
+*/

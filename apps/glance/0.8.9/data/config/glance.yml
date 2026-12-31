@@ -1,0 +1,27 @@
+# Glance 配置文件，修改后自动重载，无需重启容器
+# 配置目录为应用目录下的 data/config，assets 目录为 data/assets
+# assets 里的文件通过 /assets/ 路径访问，例如 /assets/user.css
+server:
+  assets-path: /app/assets
+
+theme:
+  custom-css-file: /assets/user.css
+
+pages:
+  - name: Home
+    columns:
+      - size: small
+        widgets:
+          - type: clock
+            hour-format: 24h
+          - type: calendar
+      - size: full
+        widgets:
+          - type: bookmarks
+            groups:
+              - title: General
+                links:
+                  - title: GitHub
+                    url: https://github.com/
+                  - title: Glance 文档
+                    url: https://github.com/glanceapp/glance/blob/main/docs/configuration.md

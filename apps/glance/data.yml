@@ -1,0 +1,21 @@
+additionalProperties:
+  key: glance
+  name: Glance
+  tags:
+    - Tool
+    - Local
+  shortDescZh: 自托管仪表板，聚合 RSS、天气、书签等信息源
+  shortDescEn: Self-hosted dashboard that puts all your feeds in one place
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  website: https://github.com/glanceapp/glance
+  github: https://github.com/glanceapp/glance
+  document: https://github.com/glanceapp/glance/blob/main/docs/configuration.md
+  description:
+    en: Glance in Docker with the whole config directory and an assets directory mounted under data, so custom CSS and included config files survive updates
+    zh: Glance Docker 版，config 整个目录与 assets 目录都挂载在 data 下，自定义 CSS 与拆分配置文件更新不丢失
+  architectures:
+    - amd64
+    - arm64
+    - arm
